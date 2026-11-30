@@ -17,4 +17,4 @@ function missing(){main.append(node("h1","","الصفحة غير موجودة"),
 function render(){main.replaceChildren();document.title="حلول الذات | منصة المعرفة والدعم التقني";let path=location.hash.slice(2).split("/");if(!path[0])home();else if(Object.hasOwn(sections,path[0]))section(path[0]);else if(path[0]==="article")article(Number(path[1]));else if(path[0]==="search"){let q="";try{q=decodeURIComponent(path.slice(1).join("/"))}catch{}search(q)}else missing();window.scrollTo(0,0)}
 window.addEventListener("hashchange",render);render();
 
-if("serviceWorker" in navigator && location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("Offline setup unavailable",err)));}
+if("serviceWorker" in navigator && window.isSecureContext){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("Offline setup unavailable",err)));}
