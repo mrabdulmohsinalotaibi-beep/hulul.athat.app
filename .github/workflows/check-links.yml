@@ -19,6 +19,7 @@ jobs:
         run: |
           import re, subprocess, concurrent.futures, json
           urls = sorted(set(re.findall(r'href=\\"(https://[^"\\]+)\\"', open('articles-a.js').read() + open('articles-b.js').read())))
+          urls = sorted(set(urls + ['https://externalbacktoschool.moe.gov.sa/tickets','https://externalbacktoschool.moe.gov.sa/Tickets/Create','https://moe.gov.sa/ar/services/unified-services-guide/technicalsupport','https://tawasul.moe.gov.sa/']))
           print('URLS:',len(urls),flush=True)
           def check(url):
               p = subprocess.run(['curl','--silent','--show-error','--location','--max-redirs','8','--connect-timeout','12','--max-time','35','--user-agent','Mozilla/5.0','--output','/dev/null','--write-out','%{http_code} %{url_effective} %{ssl_verify_result}',url],capture_output=True,text=True)
