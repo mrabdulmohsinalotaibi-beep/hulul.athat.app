@@ -1,0 +1,30 @@
+name: Check article links
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/check-links.yml'
+      - 'articles-a.js'
+      - 'articles-b.js'
+permissions:
+  contents: read
+jobs:
+  check-links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check HTTPS destinations without bypassing certificate validation
+        shell: python
+        run: |
+          import re, subprocess, concurrent.futures, json
+          urls = sorted(set(re.findall(r'href=\\"(https://[^"\\]+)\\"', open('articles-a.js').read() + open('articles-b.js').read())))
+          print('URLS:',len(urls),flush=True)
+          def check(url):
+              p = subprocess.run(['curl','--silent','--show-error','--location','--max-redirs','8','--connect-timeout','12','--max-time','35','--user-agent','Mozilla/5.0','--output','/dev/null','--write-out','%{http_code} %{url_effective} %{ssl_verify_result}',url],capture_output=True,text=True)
+              return {'url':url,'exit':p.returncode,'result':p.stdout,'error':p.stderr.strip()}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+              for item in pool.map(check,urls):
+                  print(json.dumps(item,ensure_ascii=False),flush=True)
+          if not urls:
+              raise SystemExit('No links extracted')
