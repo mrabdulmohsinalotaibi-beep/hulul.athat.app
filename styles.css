@@ -2,3 +2,5 @@
 .article-body h3{margin-top:20px;padding:10px 12px;border-inline-start:3px solid var(--cyan);border-radius:8px;background:#0a191c;color:var(--green);line-height:1.6}.article-body ul,.article-body ol{padding-inline-start:24px;margin:8px 0 14px}.article-body a{font-weight:700;text-decoration:underline;text-underline-offset:4px}.article-body li ul{margin-bottom:0}.article-body p{white-space:normal}.article-body strong{color:#eefaf4}
 
 .android-edge-advice{margin:18px 0;padding:14px 16px;background:#102c32;border:1px solid var(--cyan);border-inline-start:4px solid var(--cyan);border-radius:12px}.article-body .android-edge-advice h3{margin:0 0 8px;padding:0;background:none;border:0;color:var(--cyan)}.android-edge-advice p{margin:6px 0}.android-edge-advice p:last-child{color:var(--muted);font-size:.95em}
+
+.author-identity{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}.author-identity p{margin:0}.author-role{display:block;color:var(--muted);font-size:.76rem;font-weight:400;line-height:1.6}.article .author-identity{align-items:flex-start;text-align:start;margin:8px 0 16px}
