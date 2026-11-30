@@ -2,11 +2,13 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
+import {verifyContent} from './verify-content.mjs';
 const paths=['index.html','styles.css','catalog.js','articles-a.js','articles-b.js','app.js','manifest.webmanifest','sw.js','icons/logo.svg','icons/icon-192.png','icons/icon-512.png'];
 const files={};
 for(const path of paths){const buf=await readFile(path);assert(buf.length>0,path);files['/'+path]=path.endsWith('.png')?{base64:buf.toString('base64')}:{text:buf.toString('utf8')};}
 const ctx={window:{}};for(const p of ['catalog.js','articles-a.js','articles-b.js'])runInNewContext(files['/'+p].text,ctx);
-const {CATALOG,ARTICLES}=ctx.window;assert.equal(CATALOG.length,19);assert.equal(new Set(CATALOG.map(a=>a.id)).size,19);assert.equal(Object.keys(ARTICLES).length,19);for(const a of CATALOG){assert(ARTICLES[a.id]);assert(ARTICLES[a.id].includes('https://'))}
+const {CATALOG,ARTICLES}=ctx.window;assert.equal(CATALOG.length,19);assert.equal(new Set(CATALOG.map(a=>a.id)).size,19);assert.equal(Object.keys(ARTICLES).length,19);for(const a of CATALOG){assert(ARTICLES[a.id])}
+await verifyContent(CATALOG,ARTICLES);
 const manifest=JSON.parse(files['/manifest.webmanifest'].text);for(const icon of manifest.icons){const b=Buffer.from(files['/'+icon.src].base64,'base64');const [w,h]=icon.sizes.split('x').map(Number);assert.equal(b.readUInt32BE(16),w);assert.equal(b.readUInt32BE(20),h)}
 assert(!files['/index.html'].text.includes('wordpress.com/wp-content'));
 const version=createHash('sha256').update(JSON.stringify(files)).digest('hex').slice(0,16);
