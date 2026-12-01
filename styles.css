@@ -4,3 +4,32 @@
 .android-edge-advice{margin:18px 0;padding:14px 16px;background:#102c32;border:1px solid var(--cyan);border-inline-start:4px solid var(--cyan);border-radius:12px}.article-body .android-edge-advice h3{margin:0 0 8px;padding:0;background:none;border:0;color:var(--cyan)}.android-edge-advice p{margin:6px 0}.android-edge-advice p:last-child{color:var(--muted);font-size:.95em}
 
 .author-identity{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}.author-identity p{margin:0}.author-role{display:block;color:var(--muted);font-size:.76rem;font-weight:400;line-height:1.6}.article .author-identity{align-items:flex-start;text-align:start;margin:8px 0 16px}
+
+/* Compact application home; content routes remain scrollable. */
+.home-page{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.home-page header{padding:8px 12px;border:0;flex:none}
+.home-page header nav{display:none}
+.home-page .logo{width:clamp(64px,12dvh,100px);height:clamp(64px,12dvh,100px)}
+.home-page main{width:100%;max-width:820px;min-height:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,1.5dvh,14px);padding:8px 12px;text-align:center}
+.home-page .hero{margin:0;padding:clamp(10px,2dvh,22px) 12px}
+.home-page h1{font-size:clamp(1.15rem,4.7vw,1.8rem);margin:0 0 4px}
+.home-page .hero p{font-size:.82rem;margin:0}
+.home-page .search{margin:8px auto 0}
+.home-page .search input,.home-page .search button{padding:6px 8px}
+.home-page .grid{margin:0;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-page .platform{padding:10px 8px;gap:4px;text-decoration:none;min-width:0}
+.home-page .platform h2{font-size:clamp(1rem,4vw,1.4rem);margin:0}
+.home-page .platform p{font-size:.76rem;line-height:1.5;margin:0}
+.home-page .platform small{font-size:.72rem}
+.home-page .platform .icon{font-size:1.5rem;line-height:1.2}
+.home-page .platform .cta{font-size:.8rem;padding:6px 4px}
+.home-quick h2{font-size:1rem;margin:0 0 6px;text-align:center}
+.home-page .home-quick .guide{min-height:44px;padding:6px 7px;gap:5px;text-align:start}
+.home-page .home-quick .guide strong{font-size:.76rem;line-height:1.4;display:block}
+.home-page .home-quick .guide small{display:none}
+.home-page .home-quick .guide .icon{font-size:1rem}
+.home-page .notice{font-size:.72rem;margin:0}
+.home-page footer{padding:6px 8px;font-size:.7rem;line-height:1.5;margin-top:auto}
+@media(min-width:680px){.home-page .home-quick .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-height:730px) and (max-width:679px){.home-page main{justify-content:flex-start;gap:6px}.home-page .logo{width:64px;height:64px}.home-page .platform{padding:6px}.home-page .hero{padding:8px}.home-page .home-quick .guide{min-height:40px}.home-page .platform p{display:none}}
+/* Do not clip content on short viewports, zoom or larger accessibility text. */
