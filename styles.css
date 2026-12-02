@@ -33,3 +33,36 @@
 @media(min-width:680px){.home-page .home-quick .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-height:730px) and (max-width:679px){.home-page main{justify-content:flex-start;gap:6px}.home-page .logo{width:64px;height:64px}.home-page .platform{padding:6px}.home-page .hero{padding:8px}.home-page .home-quick .guide{min-height:40px}.home-page .platform p{display:none}}
 /* Do not clip content on short viewports, zoom or larger accessibility text. */
+
+/* Shared compact scale and responsive platform layout. */
+:root{--ui-title:clamp(1.15rem,4.7vw,1.8rem);--ui-section:clamp(1rem,4vw,1.4rem);--ui-body:1rem;--ui-small:.82rem;--ui-gap:8px;--ui-radius:16px}
+.home-page .home-platforms{grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-page .home-platforms .platform:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:680px){.home-page .home-platforms{grid-template-columns:repeat(3,minmax(0,1fr))}.home-page .home-platforms .platform:last-child:nth-child(odd){grid-column:auto}}
+body:not(.home-page) main{width:100%;max-width:820px;padding:12px}
+body:not(.home-page) .logo{width:clamp(64px,12dvh,100px);height:clamp(64px,12dvh,100px)}
+body:not(.home-page) h1,.article h1{font-size:var(--ui-title);line-height:1.35}
+body:not(.home-page) h2,.article h2{font-size:var(--ui-section)}
+body:not(.home-page) h3,.article-body h3{font-size:1rem}
+body:not(.home-page) .hero{padding:clamp(10px,2dvh,22px) 12px;margin-bottom:12px}
+body:not(.home-page) .hero p{font-size:var(--ui-small);margin:0}
+body:not(.home-page) .grid{gap:var(--ui-gap);grid-template-columns:repeat(2,minmax(0,1fr))}
+body:not(.home-page) .guide{min-width:0;min-height:44px;padding:8px;gap:6px;overflow-wrap:anywhere}
+body:not(.home-page) .guide strong{font-size:.85rem;line-height:1.5;display:block}
+body:not(.home-page) .guide small{font-size:.72rem}
+body:not(.home-page) .guide .icon{font-size:1.15rem;flex:none}
+body:not(.home-page) .guide>div{min-width:0}
+body:not(.home-page) .article{width:100%;max-width:none;padding:12px;font-size:var(--ui-body);line-height:1.75}
+.article-body h3{margin-top:14px;padding:8px 10px;line-height:1.5}
+.article-body ol,.article-body ul{padding-inline-start:22px;margin:6px 0 10px}
+.article-body li{padding:3px 0}
+.article .byline{font-size:var(--ui-small);margin:6px 0 12px}
+body:not(.home-page) .search{margin:8px auto 12px}
+body:not(.home-page) .search input,body:not(.home-page) .search button{padding:6px 8px}
+body:not(.home-page) .cta{font-size:.85rem;padding:8px 12px}
+body:not(.home-page) .group .guide:has(input),body:not(.home-page) .group .guide:has(select),body:not(.home-page) .group .guide:has(form){grid-column:1/-1}
+body:not(.home-page) .group .guide label{display:block;margin:6px 0}
+body:not(.home-page) .group .guide :is(input,select,textarea){max-width:100%;font:inherit}
+body:not(.home-page) .group .guide button{margin:4px}
+body:not(.home-page) footer{padding:8px;font-size:.75rem}
+@media(min-width:680px){body:not(.home-page) .grid{grid-template-columns:repeat(3,minmax(0,1fr))}body:not(.home-page) .group .guide:has(input),body:not(.home-page) .group .guide:has(select),body:not(.home-page) .group .guide:has(form){grid-column:auto}}
