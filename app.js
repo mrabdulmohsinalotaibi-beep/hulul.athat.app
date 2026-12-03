@@ -3,6 +3,7 @@ const catalog=window.CATALOG;
 const main=document.getElementById("main");
 const sections={noor:{name:"نظام نور",icon:"🎓",accent:"#f8df55",surface:"#242d1c",desc:"التسجيل والنقل • النتائج والشهادات • الحسابات",groups:[["التسجيل والنقل",[87,84,262]],["بيانات الطلاب والنتائج",[83,85]],["الحسابات والدعم",[82,86,75,260,261]]]},madrasati:{name:"منصة مدرستي",icon:"📚",accent:"#22c5d1",surface:"#102c32",desc:"الدروس والواجبات • الفصول الافتراضية • الدخول",groups:[["الحسابات والأمان",[7,259,6,261]],["الدروس والواجبات",[26,73,263]],["الفصول الافتراضية والدعم",[28,71,8,75,260]]]}};
 sections.huduri={name:"تطبيق حضوري",icon:"◷",accent:"#8ce1b0",surface:"#183329",desc:"الحضور والانصراف • الموقع • الدعم للمعلمين",groups:window.HUDURI_GROUPS};
+for(const key of ['noor','madrasati'])sections[key].groups.push(...window.EDUCATION_GROUPS[key]);
 const icons={82:"🔑",7:"🔐",87:"👤",85:"▣",73:"📎",260:"◉",84:"⇄",262:"🚌",83:"👥",86:"◷",75:"🔔",261:"🛡",259:"👤",6:"🛡",26:"▤",263:"▣",28:"🎥",71:"◉",8:"◷"};
 function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
 function link(text,href,cls){const el=node("a",cls,text);el.href=href;return el}
