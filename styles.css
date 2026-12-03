@@ -66,3 +66,5 @@ body:not(.home-page) .group .guide :is(input,select,textarea){max-width:100%;fon
 body:not(.home-page) .group .guide button{margin:4px}
 body:not(.home-page) footer{padding:8px;font-size:.75rem}
 @media(min-width:680px){body:not(.home-page) .grid{grid-template-columns:repeat(3,minmax(0,1fr))}body:not(.home-page) .group .guide:has(input),body:not(.home-page) .group .guide:has(select),body:not(.home-page) .group .guide:has(form){grid-column:auto}}
+
+header .platform-identity{font-size:clamp(.95rem,2.6vw,1.2rem);font-weight:700;line-height:1.5}header .supervisor{font-size:.82rem;color:var(--muted)}
