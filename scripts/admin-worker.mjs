@@ -1,19 +1,19 @@
 import { routeSiteSettings } from './site-settings.mjs';
 import { handleAdminLibrary,listActiveSections } from './cms-library.mjs';
 import { membersPage } from './hulul-admin/members-page.mjs';
-import { verifiedAccessEmail } from './hulul-admin/access.mjs';
+import { accessIdentityEmail } from './hulul-admin/access.mjs';
 import { can, resolveActor, membersResponse, mayChangeArticle } from './hulul-admin/roles.mjs';
 function controls(member){
  return (can(member,'sections:write')?'<a href="/sections">الأقسام</a>':'')+
   (can(member,'media:write')?'<a href="/media">الوسائط</a>':'')+
   (member.role==='owner'?'<a href="/settings">إعدادات الموقع</a><a href="/cms/members">المديرون والصلاحيات</a>':'');
 }
-export default {async fetch(req,env){
+export default {async fetch(req,env,ctx){
 const u=new URL(req.url);const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; img-src https://hulul.athat.app; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"};
 const adminOrigin='https://admin.hulul.athat.app';
 const forbidden=()=>new Response('غير مصرح',{status:403,headers});
 if(u.origin!==adminOrigin)return forbidden();
-const email=await verifiedAccessEmail(req,env);
+const email=await accessIdentityEmail(req,env,ctx);
 const member=await resolveActor({db:env.TRAFFIC,ownerEmail:env.ADMIN_EMAIL,verifiedEmail:email});
 if(!member)return forbidden();
 const settings=await routeSiteSettings(req,env.TRAFFIC,{isOwner:member.role==='owner',actorEmail:member.email});

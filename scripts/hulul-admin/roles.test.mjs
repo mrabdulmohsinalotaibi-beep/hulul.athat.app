@@ -76,3 +76,16 @@ test('draft editor cannot publish, edit live content, back up or reach audit', a
   assert.equal(can({role:'manager'},'roles:manage'),false);
   assert.equal(can({role:'owner'},'unknown:action'),false);
 });
+
+test('trusted platform context or a signed browser cookie can reach the unchanged owner route',async()=>{
+  const descriptor={aud:audience,getIdentity:async()=>({email:owner})};
+  const unsigned=new Request(base+'/cms/members',{headers:{'Cf-Access-Authenticated-User-Email':owner}});
+  assert.equal((await worker.fetch(unsigned,env,{access:descriptor})).status,200);
+  assert.equal((await worker.fetch(unsigned,env,{access:{...descriptor,aud:'different-app'}})).status,403);
+  assert.equal((await worker.fetch(unsigned,env,{access:{...descriptor,getIdentity:async()=>({email:'unknown@example.test'})}})).status,403);
+  const signed=request(owner,'/cms/members').headers.get('Cf-Access-Jwt-Assertion');
+  const viaCookie=new Request(base+'/cms/members',{headers:{Cookie:'CF_Authorization='+signed}});
+  assert.equal((await worker.fetch(viaCookie,env)).status,200);
+  const invalidHeader=new Request(base+'/cms/members',{headers:{Cookie:'CF_Authorization='+signed,'Cf-Access-Jwt-Assertion':'not-valid'}});
+  assert.equal((await worker.fetch(invalidHeader,env)).status,403);
+});
