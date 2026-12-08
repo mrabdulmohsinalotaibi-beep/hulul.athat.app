@@ -9,6 +9,10 @@ for(const path of paths){const buf=await readFile(path);assert(buf.length>0,path
 const ctx={window:{}};for(const p of ['catalog.js','articles-a.js','articles-b.js','huduri.js','education-guides.js'])runInNewContext(files['/'+p].text,ctx);
 const {CATALOG,ARTICLES}=ctx.window;assert.equal(CATALOG.length,105);assert.equal(new Set(CATALOG.map(a=>a.id)).size,105);assert.equal(Object.keys(ARTICLES).length,105);for(const a of CATALOG){assert(ARTICLES[a.id])}
 await verifyContent(CATALOG,ARTICLES);
+// Legacy guides are migration fixtures only: never expose an unpublishable static copy.
+files['/groups.js']={text:'window.HUDURI_GROUPS='+JSON.stringify(ctx.window.HUDURI_GROUPS)+';window.EDUCATION_GROUPS='+JSON.stringify(ctx.window.EDUCATION_GROUPS)+';'};
+for(const p of ['catalog.js','articles-a.js','articles-b.js','huduri.js','education-guides.js'])delete files['/'+p];
+
 const manifest=JSON.parse(files['/manifest.webmanifest'].text);for(const icon of manifest.icons){const b=Buffer.from(files['/'+icon.src].base64,'base64');const [w,h]=icon.sizes.split('x').map(Number);assert.equal(b.readUInt32BE(16),w);assert.equal(b.readUInt32BE(20),h)}
 assert(!files['/index.html'].text.includes('wordpress.com/wp-content'));
 const version=createHash('sha256').update(JSON.stringify(files)).digest('hex').slice(0,16);
