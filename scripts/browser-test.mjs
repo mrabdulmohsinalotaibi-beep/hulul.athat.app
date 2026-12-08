@@ -12,6 +12,7 @@ try{for(const engine of [chromium,webkit]){if(engine===webkit&&process.env.HULUL
  try{
   f.run("دليل اختبار تعديل العنوان","published");
   await page.goto("http://127.0.0.1:8080/#/article/82");
+  await page.reload();
   await page.getByRole('heading',{name:'دليل اختبار تعديل العنوان'}).waitFor();
   for(const state of ['draft','paused','archived','trash']){
    f.run("دليل اختبار تعديل العنوان",state);
